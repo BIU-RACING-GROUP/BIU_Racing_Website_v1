@@ -107,7 +107,12 @@ export default function Team() {
               something real.
             </p>
           </div>
-          <a href="#contact-section" className="btn btn-primary">
+          <a
+            href="https://forms.gle/eYrM8uher9x5HYrW8"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+          >
             Apply to Join
           </a>
         </div>

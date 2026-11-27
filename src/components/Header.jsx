@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+const JOIN_FORM_URL = "https://forms.gle/eYrM8uher9x5HYrW8";
+
 const links = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About Us" },
@@ -7,7 +9,7 @@ const links = [
   { href: "#sponsors", label: "Sponsors" },
   { href: "#media", label: "Media" },
   { href: "#updates", label: "Updates" },
-  { href: "#contact-section", label: "Join Us" },
+  { href: JOIN_FORM_URL, label: "Join Us", external: true },
 ];
 
 export default function Header() {
@@ -35,7 +37,7 @@ export default function Header() {
             <a href="#sponsors">Sponsors</a>
             <a href="#media">Media</a>
             <a href="#updates">Updates</a>
-            <a href="#contact-section" className="btn btn-primary hero-primary nav-cta">
+            <a href={JOIN_FORM_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary hero-primary nav-cta">
               Join Us
             </a>
           </div>
@@ -66,7 +68,12 @@ export default function Header() {
           ✕
         </button>
         {links.map((l) => (
-          <a key={l.href} href={l.href} onClick={closeMenu}>
+          <a
+            key={l.href}
+            href={l.href}
+            onClick={closeMenu}
+            {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
             {l.label}
           </a>
         ))}
