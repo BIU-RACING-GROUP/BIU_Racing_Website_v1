@@ -1321,6 +1321,15 @@ section {
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.carousel-item:hover,
+.carousel-item:focus-visible {
+  border-top-color: var(--leaf);
+  transform: translateY(-3px);
 }
 .carousel-item .date {
   display: block;
@@ -1370,6 +1379,31 @@ section {
   border-color: #e8c468;
   color: var(--void);
 }
+.cat-Team {
+  background: rgba(167, 208, 140, 0.65);
+  border-color: var(--leaf);
+  color: var(--void);
+}
+.cat-Industry {
+  background: rgba(143, 220, 210, 0.65);
+  border-color: #8fdcd2;
+  color: var(--void);
+}
+.cat-Marketing {
+  background: rgba(245, 160, 190, 0.65);
+  border-color: #f5a0be;
+  color: var(--void);
+}
+.cat-Recruitment {
+  background: rgba(240, 168, 96, 0.65);
+  border-color: #f0a860;
+  color: var(--void);
+}
+.cat-Competition {
+  background: rgba(240, 120, 110, 0.65);
+  border-color: #f0786e;
+  color: var(--void);
+}
 .carousel-item h3 {
   font-size: 19px;
   text-transform: none;
@@ -1383,6 +1417,18 @@ section {
   font-size: 13.8px;
   line-height: 1.6;
   flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.read-more {
+  display: block;
+  margin-top: 12px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  opacity: 0.75;
 }
 .tag-row {
   display: flex;
@@ -2094,11 +2140,10 @@ footer {
     display: block;
   }
 
-  /* updates: shorter cards, clamp the summary, tap to expand */
+  /* updates: shorter cards, clamp the summary, tap opens the post */
   .carousel-item {
     flex-basis: 240px;
     min-height: 250px;
-    height: 250px;
     padding: 18px 16px;
     cursor: pointer;
   }
@@ -2117,21 +2162,13 @@ footer {
     font-size: 14px;
     line-height: 1.5;
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .tag-row {
     margin-top: 10px;
-  }
-  .carousel-item.expanded {
-    height: auto;
-  }
-  .carousel-item.expanded .update-summary {
-    display: block;
-    -webkit-line-clamp: unset;
-    overflow: visible;
   }
 
   /* follow buttons: icon-only, side by side */

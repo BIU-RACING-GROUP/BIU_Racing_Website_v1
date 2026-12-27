@@ -2,7 +2,7 @@ export default function Contact() {
   function handleSubmit(e) {
     e.preventDefault();
     alert(
-      "Sorry, there was a problem sending your message. Please contact us directly at info@biuracing.com."
+      "Sorry, there was a problem sending your message. Please contact us directly at info@biuracing.com.",
     );
   }
 
@@ -40,7 +40,6 @@ export default function Contact() {
                   Select one
                 </option>
                 <option>Sponsorship</option>
-                <option>Joining the Team</option>
                 <option>General Info</option>
                 <option>Else</option>
               </select>

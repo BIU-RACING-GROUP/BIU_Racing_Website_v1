@@ -1,10 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { updates } from "../data/updates.js";
+
+const POSTS_URL = `${import.meta.env.BASE_URL}assets/linkedIn_posts.json`;
 
 export default function Updates() {
   const [index, setIndex] = useState(0);
-  const [expandedId, setExpandedId] = useState(null);
+  const [updates, setUpdates] = useState([]);
   const trackRef = useRef(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(POSTS_URL)
+      .then((res) => (res.ok ? res.json() : []))
+      .then((posts) => {
+        if (!cancelled) setUpdates(Array.isArray(posts) ? posts : []);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -58,12 +72,12 @@ export default function Updates() {
           </div>
           <div className="carousel" ref={trackRef}>
             {updates.map((u) => (
-              <div
-                className={`carousel-item${expandedId === u.id ? " expanded" : ""}`}
-                key={u.id}
-                onClick={() =>
-                  setExpandedId((prev) => (prev === u.id ? null : u.id))
-                }
+              <a
+                className="carousel-item"
+                key={u.link}
+                href={u.link}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <span className="date">{u.date}</span>
                 <div className="head-row">
@@ -72,15 +86,18 @@ export default function Updates() {
                   </span>
                 </div>
                 <h3>{u.title}</h3>
-                <span className="update-summary">{u.summary}</span>
-                <div className="tag-row">
-                  {u.tags.map((t) => (
-                    <span className="tag-chip" key={t}>
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
+                <span className="update-summary">{u.description}</span>
+                <span className="read-more">Click to read more</span>
+                {u.tags?.length > 0 && (
+                  <div className="tag-row">
+                    {u.tags.map((t) => (
+                      <span className="tag-chip" key={t}>
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </a>
             ))}
           </div>
         </div>
