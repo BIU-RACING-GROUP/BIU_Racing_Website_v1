@@ -90,7 +90,7 @@ export default function Updates() {
                 <span className="read-more">Click to read more</span>
                 {u.tags?.length > 0 && (
                   <div className="tag-row">
-                    {u.tags.map((t) => (
+                    {u.tags.slice(0, 6).map((t) => (
                       <span className="tag-chip" key={t}>
                         {t}
                       </span>

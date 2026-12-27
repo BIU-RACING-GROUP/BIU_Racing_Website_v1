@@ -64,28 +64,20 @@ export default function About() {
               </h3>
               <p>
                 Formula Student (also known as Formula SAE) is the world's
-                largest student engineering competition, run by SAE
-                International and partner organizations across the UK,
-                Germany, Italy, Austria, Hungary, Spain, Australia and
-                beyond. Since the first competitions in the late 1970s, it
-                has grown into a genuine training ground for the automotive
-                and motorsport industry.
+                largest student engineering competition, held across Europe,
+                Australia and beyond since the late 1970s - and a real
+                training ground for the automotive and motorsport industry.
               </p>
               <p>
-                Every year, hundreds of university teams design, build, and
-                race a small formula-style car from scratch. Competition
-                weekends combine on-track dynamic events - acceleration,
-                skidpad, autocross, and an endurance race - with static
-                evaluations: engineering design judging, a cost report, and a
-                business case pitched to real judges from Formula 1,
-                aerospace, and the automotive industry.
+                Each year, hundreds of university teams design, build, and
+                race a formula-style car from scratch. They compete on track
+                in acceleration, skidpad, autocross, and endurance, and off
+                track in design, cost, and business judging by professionals
+                from Formula 1, aerospace, and the automotive industry.
               </p>
               <p>
-                It's less a single race and more a full product-development
-                cycle compressed into a year - design, manufacture, validate,
-                and defend every decision in front of professionals who've
-                built real cars. That's the standard BIU-Racing is building
-                toward.
+                It's a full product-development cycle in one year - and
+                that's the standard BIU-Racing is building toward.
               </p>
             </div>
             <div className="combo-photo">
