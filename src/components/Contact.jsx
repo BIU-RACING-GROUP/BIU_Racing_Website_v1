@@ -1,57 +1,109 @@
+import { useState } from "react";
+import { TEAM_EMAIL } from "../data/links.js";
+import Label from "./Label.jsx";
+
+const reasons = ["Sponsorship", "General Info", "Else"];
+
 export default function Contact() {
+  const [reason, setReason] = useState("");
+  const [email, setEmail] = useState({ value: "", ok: false });
+  const [message, setMessage] = useState("");
+  const [sent, setSent] = useState(false);
+
+  const steps = [reason !== "", email.ok, message.trim() !== ""];
+  const done = steps.filter(Boolean).length;
+  const ready = done === steps.length;
+
+  // The site has no server, so this opens the visitor's own email app with
+  // everything filled in; they press send there.
   function handleSubmit(e) {
     e.preventDefault();
-    alert(
-      "Sorry, there was a problem sending your message. Please contact us directly at info@biuracing.com.",
-    );
+    const subject = encodeURIComponent(`Website contact: ${reason}`);
+    const body = encodeURIComponent(`${message}
+
+Reply to: ${email.value}`);
+    window.location.href = `mailto:${TEAM_EMAIL}?subject=${subject}&body=${body}`;
+    setSent(true);
   }
 
   return (
-    <section id="contact-section">
-      <div className="checker"></div>
-      <div className="contact-spotlight"></div>
-      <img
-        className="contact-car"
-        src="/assets/car-white-outline.svg"
-        alt=""
-        aria-hidden="true"
-      />
+    <section className="home-block p-first tint-green">
       <div className="wrap">
-        <div className="section-head">
-          <h2>
-            Get in
-            <br />
-            Touch
-          </h2>
-          <p>
-            Sponsoring, joining, or just curious - tell us what's on your mind.
-          </p>
+        <div className="home-center-head p-contact-head">
+          <Label n="06">Contact</Label>
+          <h1 className="p-title">
+            Ready, set, <span className="hl">talk.</span>
+          </h1>
         </div>
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <div className="form-row">
-            <div className="field">
-              <label>Email</label>
-              <input type="email" placeholder="you@email.com" required />
+
+        <div className={`p-lights${ready ? " go" : ""}`} aria-hidden="true">
+          {steps.map((on, i) => (
+            <div className={`p-light${on ? " on" : ""}`} key={i}>
+              {i + 1}
             </div>
-            <div className="field">
-              <label>Reason for Contact</label>
-              <select required defaultValue="">
-                <option value="" disabled>
-                  Select one
-                </option>
-                <option>Sponsorship</option>
-                <option>General Info</option>
-                <option>Else</option>
-              </select>
+          ))}
+        </div>
+        <p className="p-lights-text" aria-live="polite">
+          {ready ? "Green light. Hit send!" : `${done} of ${steps.length} done`}
+        </p>
+
+        <form className="p-form" onSubmit={handleSubmit}>
+          <fieldset>
+            <legend>
+              <i>1</i>What's it about?
+            </legend>
+            <div className="p-reasons">
+              {reasons.map((r) => (
+                <label key={r}>
+                  <input
+                    type="radio"
+                    name="reason"
+                    value={r}
+                    required
+                    checked={reason === r}
+                    onChange={() => setReason(r)}
+                  />
+                  <span>{r}</span>
+                </label>
+              ))}
             </div>
+          </fieldset>
+          <div className="field">
+            <label htmlFor="contact-email">
+              <i>2</i>Your email
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              placeholder="you@email.com"
+              required
+              onChange={(e) => setEmail({ value: e.target.value, ok: e.target.checkValidity() })}
+            />
           </div>
           <div className="field">
-            <label>Message</label>
-            <textarea placeholder="Tell us a bit about what you're looking for..."></textarea>
+            <label htmlFor="contact-message">
+              <i>3</i>Your message
+            </label>
+            <textarea
+              id="contact-message"
+              required
+              placeholder="Tell us a bit about what you're looking for..."
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+            ></textarea>
           </div>
           <button type="submit" className="btn btn-primary">
-            Send Message
+            Send message
           </button>
+          <p className="p-form-note" role="status">
+            {sent && (
+              <>
+                Your email app should now be open with the message ready. Press
+                send there to finish. Nothing opened? Write to us at{" "}
+                <a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a>.
+              </>
+            )}
+          </p>
         </form>
       </div>
     </section>

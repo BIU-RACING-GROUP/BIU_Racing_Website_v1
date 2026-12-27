@@ -1,134 +1,136 @@
 import { useCallback, useState } from "react";
 import { captain, departments } from "../data/departments.jsx";
+import { JOIN_FORM_URL } from "../data/links.js";
+import Label from "./Label.jsx";
+import LinkButton from "./LinkButton.jsx";
 import RecruitSlides from "./RecruitSlides.jsx";
 
+const RADIUS = 38; // distance of the department circles from the centre, in %
+
+function spot(i) {
+  const angle = ((-90 + i * (360 / departments.length)) * Math.PI) / 180;
+  return { x: 50 + RADIUS * Math.cos(angle), y: 50 + RADIUS * Math.sin(angle) };
+}
+
+function WheelPerson({ person, active, onSelect, className = "", style }) {
+  return (
+    <button
+      type="button"
+      className={`p-wheel-person ${className}${active ? " active" : ""}`}
+      style={style}
+      aria-pressed={active}
+      onClick={() => onSelect(person)}
+    >
+      <span className="p-wheel-img">
+        <img
+          src={person.image}
+          alt=""
+          style={{ objectPosition: person.imagePosition || "center" }}
+        />
+      </span>
+      <span className="p-wheel-name">{person.dname || person.title}</span>
+    </button>
+  );
+}
+
 export default function Team() {
-  const [activeKey, setActiveKey] = useState(null);
+  const [active, setActive] = useState(captain);
   const [slidesOpen, setSlidesOpen] = useState(false);
-
-  const allNodes = [captain, ...departments];
-  const active = allNodes.find((d) => d.key === activeKey);
-
   const closeSlides = useCallback(() => setSlidesOpen(false), []);
 
-  function handleSelect(key) {
-    setActiveKey((prev) => (prev === key ? null : key));
-  }
-
   return (
-    <section id="team">
-      <div className="checker"></div>
-      <div className="glow"></div>
-      <div className="wrap">
-        <div className="section-head">
-          <h2>
-            Meet the
-            <br />
-            Team
-          </h2>
-          <p>
-            Five departments, one car. Every lead reports into the captain - no
-            silos. Tap a department to learn more.
-          </p>
-        </div>
+    <>
+      <section className="home-block p-first tint-navy">
+        <div className="wrap p-team">
+          <div className="p-team-head">
+            <Label n="02">The team</Label>
+            <h1 className="p-title">
+              Meet <span className="hl">the team.</span>
+            </h1>
+          </div>
 
-        <div className="org-tree">
-          <div className="tree-root">
-            <div
-              className={`tree-node captain${activeKey === "captain" ? " active" : ""}`}
-              onClick={() => handleSelect("captain")}
-            >
-              <div className="icon-wrap">{captain.icon()}</div>
-              <div className="dname">{captain.title}</div>
-              <div className="dlead">{captain.lead}</div>
-              <div className="tap-hint">Tap to learn more</div>
+          <div className="p-wheel">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r={RADIUS} />
+              {departments.map((d, i) => {
+                const { x, y } = spot(i);
+                return (
+                  <line
+                    key={d.key}
+                    x1="50"
+                    y1="50"
+                    x2={x}
+                    y2={y}
+                    className={d.key === active.key ? "active" : undefined}
+                  />
+                );
+              })}
+            </svg>
+            <WheelPerson
+              person={captain}
+              active={active.key === captain.key}
+              onSelect={setActive}
+              className="p-wheel-captain"
+              style={{ left: "50%", top: "50%" }}
+            />
+            {departments.map((d, i) => {
+              const { x, y } = spot(i);
+              return (
+                <WheelPerson
+                  key={d.key}
+                  person={d}
+                  active={active.key === d.key}
+                  onSelect={setActive}
+                  style={{ left: `${x}%`, top: `${y}%` }}
+                />
+              );
+            })}
+          </div>
+
+          <div className="p-team-info" aria-live="polite">
+            <div key={active.key}>
+              <div className="p-team-icon">{active.icon()}</div>
+              <h3>{active.title || active.dname}</h3>
+              <strong>{active.lead}</strong>
+              <p>{active.body}</p>
             </div>
           </div>
-          <div className="tree-trunk"></div>
-          <div className="tree-children">
-            {departments.map((d) => (
-              <div
-                key={d.key}
-                className={`tree-node${activeKey === d.key ? " active" : ""}`}
-                onClick={() => handleSelect(d.key)}
-              >
-                <div className="icon-wrap">{d.icon()}</div>
-                <div className="dname">{d.dname}</div>
-                <div className="dlead">{d.lead}</div>
-                <div className="tap-hint">Tap to learn more</div>
+        </div>
+      </section>
+
+      <section className="home-block tint-black">
+        <div className="wrap">
+          <div className="p-join">
+            <div className="p-join-num" aria-hidden="true">
+              +1
+            </div>
+            <div className="home-text">
+              <h2>
+                Want in on <span className="hl">the build?</span>
+              </h2>
+              <p>
+                We're recruiting across every department. No matter what you
+                study, you'll get hands-on experience by building something real.
+              </p>
+              <div className="home-actions">
+                <LinkButton
+                  href={JOIN_FORM_URL}
+                  external
+                  label="Apply to join"
+                />
+                <button
+                  type="button"
+                  className="btn btn-ghost link-btn"
+                  onClick={() => setSlidesOpen(true)}
+                >
+                  See open roles
+                </button>
               </div>
-            ))}
+            </div>
           </div>
         </div>
-
-        <div className={`dept-panel${active ? " open" : ""}`}>
-          {active && (
-            <>
-              <button
-                className="modal-close"
-                onClick={() => setActiveKey(null)}
-              >
-                ✕
-              </button>
-              <div className="icon-wrap">
-                {active.icon ? active.icon() : null}
-              </div>
-              {active.image && (
-                <div className="dept-panel-photo-wrap">
-                  <img
-                    className="dept-panel-photo"
-                    src={active.image}
-                    alt={active.lead}
-                    style={{
-                      objectPosition: active.imagePosition || "center",
-                      ...(active.imageScale && {
-                        transform: `scale(${active.imageScale})`,
-                        transformOrigin: active.imagePosition || "center",
-                      }),
-                    }}
-                  />
-                </div>
-              )}
-              <div className="dept-panel-body">
-                <h3>{active.title || active.dname}</h3>
-                <div className="dlead">{active.lead}</div>
-                <p>{active.body}</p>
-              </div>
-            </>
-          )}
-        </div>
-        <div
-          className={`dept-panel-backdrop${active ? " open" : ""}`}
-          onClick={() => setActiveKey(null)}
-        ></div>
-
-        <div className="join-panel">
-          <div>
-            <h3>Want in on the build?</h3>
-            <p>
-              We're recruiting across every department - engineers, marketers,
-              designers, and business minds who want to learn by building
-              something real.
-            </p>
-            <button
-              type="button"
-              className="join-slides-link"
-              onClick={() => setSlidesOpen(true)}
-            >
-              See the roles we're recruiting for →
-            </button>
-          </div>
-          <a
-            href="https://forms.gle/eYrM8uher9x5HYrW8"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-          >
-            Apply to Join
-          </a>
-        </div>
-      </div>
+      </section>
       <RecruitSlides open={slidesOpen} onClose={closeSlides} />
-    </section>
+    </>
   );
 }

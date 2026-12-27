@@ -1,10 +1,12 @@
-import { useState } from "react";
+import Label from "./Label.jsx";
+import LinkButton from "./LinkButton.jsx";
+import { SpinText } from "./SpinBadge.jsx";
 
 const tiers = [
   {
     key: "platinum",
     name: "Platinum",
-    price: "Lead Technical Partner",
+    label: "Lead Technical Partner",
     perks: [
       "Logo on livery + car",
       "Named case study",
@@ -21,7 +23,7 @@ const tiers = [
   {
     key: "gold",
     name: "Gold",
-    price: "Component Partner",
+    label: "Component Partner",
     perks: [
       "Logo on car + site",
       "Social media features",
@@ -37,7 +39,7 @@ const tiers = [
   {
     key: "silver",
     name: "Silver",
-    price: "Supporting Partner",
+    label: "Supporting Partner",
     perks: ["Logo on website", "Quarterly update tag"],
     icon: (
       <svg className="icon" viewBox="0 0 24 24">
@@ -48,7 +50,7 @@ const tiers = [
   {
     key: "bronze",
     name: "Bronze",
-    price: "Community Supporter",
+    label: "Community Supporter",
     perks: ["Name on supporters wall", "Thank-you shoutout"],
     icon: (
       <svg className="icon" viewBox="0 0 24 24">
@@ -59,62 +61,60 @@ const tiers = [
 ];
 
 export default function Sponsors() {
-  const [activeKey, setActiveKey] = useState(null);
-
-  function handleSelect(key) {
-    setActiveKey((prev) => (prev === key ? null : key));
-  }
-
   return (
-    <section id="sponsors">
-      <div className="checker"></div>
-      <div className="glow"></div>
-      <div className="wrap">
-        <div className="section-head">
-          <h2>
-            Powering
-            <br />
-            the Build
-          </h2>
-          <p>
-            Every sponsor's product ships in a real competition vehicle -
-            case-study exposure a track record can't buy yet.
-          </p>
+    <>
+      <section className="home-block p-first tint-black">
+        <div className="wrap">
+          <div className="home-center-head">
+            <Label n="03">Sponsors</Label>
+            <h1 className="p-title">
+              Pick your place
+              <br />
+              <span className="hl">on the podium.</span>
+            </h1>
+          </div>
+          <ol className="p-podium">
+            {tiers.map((t, i) => (
+              <li className={`p-step ${t.key}`} key={t.key}>
+                <div className="p-medal">{t.icon}</div>
+                <div className="p-step-block">
+                  <b aria-hidden="true">{i + 1}</b>
+                  <h3>{t.name}</h3>
+                  <em>{t.label}</em>
+                  <ul>
+                    {t.perks.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
+      </section>
 
-        <div className="tier-grid">
-          {tiers.map((t) => (
-            <div
-              className={`tier ${t.key}${activeKey === t.key ? " active" : ""}`}
-              key={t.key}
-              onClick={() => handleSelect(t.key)}
-            >
-              <div className="tier-top">{t.icon}</div>
-              <div className="tier-name">{t.name}</div>
-              <div className="price">{t.price}</div>
-              <ul>
-                {t.perks.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="sponsor-cta">
-          <div>
-            <div className="l1">Open for 2026–27</div>
-            <div className="l2">
-              We're early - which means there's still room to shape what this
-              partnership looks like. Come build something with us from the
-              ground up.
+      <section className="home-block tint-teal">
+        <div className="wrap home-split">
+          <div className="home-text">
+            <h2>
+              Your product, <span className="hl">in a real race car.</span>
+            </h2>
+            <p>
+              Sponsoring a Formula Student team puts your product into a car
+              that competes. We're early, so there's still room to shape the
+              partnership together.
+            </p>
+            <LinkButton page="contact" label="Partner with us" />
+          </div>
+          <div className="p-season">
+            <SpinText text="OPEN FOR SPONSORS • " r={90} size={15} />
+            <div className="p-season-core">
+              <span>Season</span>
+              <b>26/27</b>
             </div>
           </div>
-          <a href="#contact-section" className="btn btn-primary">
-            Partner With Us
-          </a>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

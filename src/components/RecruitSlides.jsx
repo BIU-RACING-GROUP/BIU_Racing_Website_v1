@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import { INSTAGRAM_URL } from "../data/links.js";
 
 const iconProps = {
   viewBox: "0 0 24 24",
   fill: "none",
-  stroke: "#F3F8F6",
+  stroke: "#0E1F21",
   strokeWidth: 1.8,
   strokeLinecap: "round",
   strokeLinejoin: "round",
@@ -67,19 +68,30 @@ const roles = [
   },
 ];
 
-function Logo() {
+function SlideTop({ tag, num }) {
   return (
-    <div className="rs-logo">
-      <img src="/assets/logo-icon.png" alt="לוגו BIU Racing" />
-    </div>
+    <>
+      <div className="rs-logo">
+        <img src="/assets/logo-icon.png" alt="לוגו BIU Racing" />
+      </div>
+      <p className="rs-road" dir="ltr">
+        THE ROAD TO FSAE ITALY 2027
+      </p>
+      <p className="rs-tag" dir="ltr">
+        <span>{tag}</span>
+        <b>{num}</b>
+      </p>
+    </>
   );
 }
 
 function TeamSlide() {
   return (
     <div className="rs-slide rs-team" lang="he" dir="rtl">
-      <Logo />
-      <h2>רוצים להגיע לעבודה עם ניסיון בכיס?</h2>
+      <SlideTop tag="JOIN THE TEAM" num="01" />
+      <h2>
+        רוצים להגיע לעבודה <span className="rs-hl">עם ניסיון בכיס?</span>
+      </h2>
       <p className="rs-lead">
         סטודנטים מכל הפקולטות מרכיבים יחד רכב מירוץ ויוצאים לתחרות הבינלאומית
         באיטליה ב-2027.
@@ -110,8 +122,10 @@ function TeamSlide() {
 function ShareSlide() {
   return (
     <div className="rs-slide rs-share" lang="he" dir="rtl">
-      <Logo />
-      <h2>הצטרפו, ותביאו איתכם חבר</h2>
+      <SlideTop tag="SHARE & JOIN" num="02" />
+      <h2>
+        הצטרפו, <span className="rs-hl">ותביאו איתכם חבר</span>
+      </h2>
       <div className="rs-row">
         <div className="rs-left">
           <p className="rs-sub">
@@ -123,29 +137,37 @@ function ShareSlide() {
           <p className="rs-pill">BIU-RACING</p>
           <div className="rs-icons">
             <svg viewBox="0 0 96 96" role="img" aria-label="Instagram">
-              <rect x="6" y="6" width="84" height="84" rx="24" fill="none" stroke="#F3F8F6" strokeWidth="7" />
-              <circle cx="48" cy="48" r="20" fill="none" stroke="#F3F8F6" strokeWidth="7" />
-              <circle cx="71" cy="25" r="5" fill="#F3F8F6" />
+              <rect x="6" y="6" width="84" height="84" rx="24" fill="none" stroke="#B5F86A" strokeWidth="7" />
+              <circle cx="48" cy="48" r="20" fill="none" stroke="#B5F86A" strokeWidth="7" />
+              <circle cx="71" cy="25" r="5" fill="#B5F86A" />
             </svg>
             <svg viewBox="0 0 96 96" role="img" aria-label="Facebook">
-              <circle cx="48" cy="48" r="44" fill="#F3F8F6" />
-              <path d="M53 86V54h11l2-13H53v-8c0-4 2-7 7-7h7V15c-2 0-6-1-11-1-11 0-17 7-17 18v9H28v13h11v32z" fill="#00543E" />
+              <circle cx="48" cy="48" r="44" fill="#B5F86A" />
+              <path d="M53 86V54h11l2-13H53v-8c0-4 2-7 7-7h7V15c-2 0-6-1-11-1-11 0-17 7-17 18v9H28v13h11v32z" fill="#142A2C" />
             </svg>
             <svg viewBox="0 0 96 96" role="img" aria-label="LinkedIn">
-              <rect x="4" y="4" width="88" height="88" rx="16" fill="#F3F8F6" />
-              <rect x="20" y="38" width="12" height="38" fill="#00543E" />
-              <circle cx="26" cy="25" r="7" fill="#00543E" />
-              <path d="M40 38h11v5c3-4 7-6 13-6 10 0 14 6 14 16v23H66V55c0-5-2-8-7-8s-8 3-8 8v21H40z" fill="#00543E" />
+              <rect x="4" y="4" width="88" height="88" rx="16" fill="#B5F86A" />
+              <rect x="20" y="38" width="12" height="38" fill="#142A2C" />
+              <circle cx="26" cy="25" r="7" fill="#142A2C" />
+              <path d="M40 38h11v5c3-4 7-6 13-6 10 0 14 6 14 16v23H66V55c0-5-2-8-7-8s-8 3-8 8v21H40z" fill="#142A2C" />
             </svg>
           </div>
         </div>
         <div className="rs-qrwrap">
           <img className="rs-qrcap" src="/assets/recruit-qr-caption.png" alt="" />
-          <img
-            className="rs-qr"
-            src="/assets/recruit-qr.png"
-            alt="ברקוד לאינסטגרם של BIU Racing"
-          />
+          {/* tappable, since a phone can't scan its own screen */}
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ display: "flex" }}
+          >
+            <img
+              className="rs-qr"
+              src="/assets/recruit-qr.png"
+              alt="ברקוד לאינסטגרם של BIU Racing"
+            />
+          </a>
         </div>
       </div>
     </div>

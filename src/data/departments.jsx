@@ -1,8 +1,8 @@
 export const captain = {
   key: "captain",
-  title: "Team Captain",
+  title: "Team Leader",
   lead: "Shahar Admoni",
-  image: "/assets/shahar.png",
+  image: "/assets/shahar.jpg",
   imagePosition: "bottom",
   body: "Sets the direction for the whole team - coordinating across all five departments, owning the competition timeline, and making sure every group is building toward the same car.",
   icon: (props) => (
@@ -24,7 +24,7 @@ export const departments = [
     key: "mechanical",
     dname: "Mechanical",
     lead: "Benny Provatorov",
-    image: "/assets/benny.png",
+    image: "/assets/benny.jpeg",
     imageScale: 1.5,
     body: "Chassis, bodywork, suspension and vehicle dynamics. This department turns concept sketches into the physical structure the car is built around.",
     icon: (props) => (
@@ -37,7 +37,7 @@ export const departments = [
     key: "electrical",
     dname: "Electrical",
     lead: "Rotem Sillam",
-    image: "/assets/rotem.png",
+    image: "/assets/rotem.jpg",
     imagePosition: "bottom",
     body: "High Voltage, Low Voltage, Motor and Inverter sub-teams. Responsible for the full electric drivetrain that powers the car.",
     icon: (props) => (
@@ -50,8 +50,8 @@ export const departments = [
     key: "embedded",
     dname: "Embedded Systems",
     lead: "Michelle Tobias",
-    image: "/assets/michelle.png",
-    imagePosition: "bottom",
+    image: "/assets/michelle.jpeg",
+    imagePosition: "top",
     body: "Builds the car's electronic control systems and firmware - the software layer that keeps every other department's hardware talking to each other.",
     icon: (props) => (
       <svg className="icon" viewBox="0 0 24 24" {...props}>
@@ -61,10 +61,10 @@ export const departments = [
     ),
   },
   {
-    key: "operations",
-    dname: "Operations",
+    key: "business",
+    dname: "Business",
     lead: "Tair Sackstein",
-    image: "/assets/tair.png",
+    image: "/assets/tair.jpg",
     imagePosition: "30% 55%",
     imageScale: 1.65,
     body: "Runs the business side of the team - partnerships, sponsorships, budgeting and logistics - so the technical departments can focus on building.",
@@ -79,7 +79,7 @@ export const departments = [
     key: "product",
     dname: "Product Mgmt",
     lead: "Product Team",
-    image: "/assets/ido.png",
+    image: "/assets/ido.jpg",
     imagePosition: "bottom",
     body: "Keeps the build on schedule - tracking milestones across departments and making sure design decisions stay aligned with the competition roadmap.",
     icon: (props) => (
