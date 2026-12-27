@@ -61,21 +61,6 @@ export const departments = [
     ),
   },
   {
-    key: "business",
-    dname: "Business",
-    lead: "Tair Sackstein",
-    image: "/assets/tair.jpg",
-    imagePosition: "30% 55%",
-    imageScale: 1.65,
-    body: "Runs the business side of the team - partnerships, sponsorships, budgeting and logistics - so the technical departments can focus on building.",
-    icon: (props) => (
-      <svg className="icon" viewBox="0 0 24 24" {...props}>
-        <path d="M9 11l2 2 4-4" />
-        <rect x="4" y="4" width="16" height="16" rx="2" />
-      </svg>
-    ),
-  },
-  {
     key: "product",
     dname: "Product Mgmt",
     lead: "Product Team",
@@ -86,6 +71,21 @@ export const departments = [
       <svg className="icon" viewBox="0 0 24 24" {...props}>
         <path d="M12 3 3 8l9 5 9-5-9-5Z" />
         <path d="M3 8v8l9 5 9-5V8" />
+      </svg>
+    ),
+  },
+  {
+    key: "business",
+    dname: "Business",
+    lead: "Tair Sackstein",
+    image: "/assets/tair2.jpeg",
+    imagePosition: "30% 55%",
+    imageScale: 1.65,
+    body: "Runs the business side of the team - partnerships, sponsorships, budgeting and logistics - so the technical departments can focus on building.",
+    icon: (props) => (
+      <svg className="icon" viewBox="0 0 24 24" {...props}>
+        <path d="M9 11l2 2 4-4" />
+        <rect x="4" y="4" width="16" height="16" rx="2" />
       </svg>
     ),
   },

@@ -1442,6 +1442,9 @@ main {
   overflow: hidden;
   background: var(--section-bg);
 }
+/* extra room around the ticker between sponsors (03) and media (04) */
+.home-sponsors { padding-bottom: 165px; }
+.home-media { padding-top: 130px; }
 /* each section gets its own background tint */
 .home-about { --section-bg: #0b2117; }
 .home-team { --section-bg: #0b1f2b; }
@@ -2039,6 +2042,8 @@ main {
   .home-block {
     padding: 60px 0;
   }
+  .home-sponsors { padding-bottom: 110px; }
+  .home-media { padding-top: 85px; }
   .home-ticker-track span {
     font-size: 17px;
   }

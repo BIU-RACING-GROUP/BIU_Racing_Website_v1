@@ -45,7 +45,7 @@ function Ticker({ className = "" }) {
 
 function Avatar({ person }) {
   return (
-    <a href={pageHref("team")} className="home-avatar">
+    <a href={`${pageHref("team")}#${person.key}`} className="home-avatar">
       <div className="home-avatar-img">
         <img
           src={person.image}

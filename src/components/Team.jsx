@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { captain, departments } from "../data/departments.jsx";
 import { JOIN_FORM_URL } from "../data/links.js";
 import Label from "./Label.jsx";
@@ -35,6 +35,20 @@ function WheelPerson({ person, active, onSelect, className = "", style }) {
 
 export default function Team() {
   const [active, setActive] = useState(captain);
+
+  // "/team/#business" opens with that circle already selected. Done after the
+  // first render so it matches the prerendered HTML.
+  useEffect(() => {
+    function selectFromHash() {
+      const key = window.location.hash.slice(1);
+      const person = [captain, ...departments].find((p) => p.key === key);
+      if (person) setActive(person);
+    }
+    selectFromHash();
+    window.addEventListener("popstate", selectFromHash);
+    return () => window.removeEventListener("popstate", selectFromHash);
+  }, []);
+
   const [slidesOpen, setSlidesOpen] = useState(false);
   const closeSlides = useCallback(() => setSlidesOpen(false), []);
 
@@ -109,8 +123,8 @@ export default function Team() {
                 Want in on <span className="hl">the build?</span>
               </h2>
               <p>
-                We're recruiting across every department. No matter what you
-                study, you'll get hands-on experience by building something real.
+                No matter what you study,
+                you'll get hands-on experience by building something real.
               </p>
               <div className="home-actions">
                 <LinkButton
