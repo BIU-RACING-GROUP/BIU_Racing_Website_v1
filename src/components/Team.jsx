@@ -1,11 +1,15 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { captain, departments } from "../data/departments.jsx";
+import RecruitSlides from "./RecruitSlides.jsx";
 
 export default function Team() {
   const [activeKey, setActiveKey] = useState(null);
+  const [slidesOpen, setSlidesOpen] = useState(false);
 
   const allNodes = [captain, ...departments];
   const active = allNodes.find((d) => d.key === activeKey);
+
+  const closeSlides = useCallback(() => setSlidesOpen(false), []);
 
   function handleSelect(key) {
     setActiveKey((prev) => (prev === key ? null : key));
@@ -106,6 +110,13 @@ export default function Team() {
               designers, and business minds who want to learn by building
               something real.
             </p>
+            <button
+              type="button"
+              className="join-slides-link"
+              onClick={() => setSlidesOpen(true)}
+            >
+              See the roles we're recruiting for →
+            </button>
           </div>
           <a
             href="https://forms.gle/eYrM8uher9x5HYrW8"
@@ -117,6 +128,7 @@ export default function Team() {
           </a>
         </div>
       </div>
+      <RecruitSlides open={slidesOpen} onClose={closeSlides} />
     </section>
   );
 }
