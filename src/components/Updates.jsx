@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLinkedInPosts } from "../hooks/useLinkedInPosts.js";
 import Label from "./Label.jsx";
+import SocialLinks from "./SocialLinks.jsx";
 
 const PAGE_SIZE = 6;
 
@@ -73,32 +74,7 @@ export default function Updates() {
           <h2>
             Stay in <span className="hl">the loop.</span>
           </h2>
-          <a
-            href="https://www.instagram.com/biu_racing?igsh=Mmxra2ZuMnlwdzEz&utm_source=qr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-follow-circle"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.3" cy="6.7" r="0.6" />
-            </svg>
-            Instagram
-          </a>
-          <a
-            href="https://www.linkedin.com/company/bar-ilan-racing/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-follow-circle p-follow-alt"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <circle cx="8" cy="8.2" r="1" />
-              <path d="M8 11.5v6M12 11.5v6M12 14c0-1.4 1-2.5 2.4-2.5s2.4 1.1 2.4 2.5v3.5" />
-            </svg>
-            LinkedIn
-          </a>
+          <SocialLinks names className="p-follow-circles" />
         </div>
       </section>
     </>

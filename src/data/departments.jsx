@@ -37,8 +37,8 @@ export const departments = [
     key: "electrical",
     dname: "Electrical",
     lead: "Rotem Sillam",
-    image: "/assets/rotem.jpg",
-    imagePosition: "bottom",
+    image: "/assets/rotem.jpeg",
+    imagePosition: "top",
     body: "High Voltage, Low Voltage, Motor and Inverter sub-teams. Responsible for the full electric drivetrain that powers the car.",
     icon: (props) => (
       <svg className="icon" viewBox="0 0 24 24" {...props}>

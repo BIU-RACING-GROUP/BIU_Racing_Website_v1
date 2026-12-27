@@ -13,7 +13,7 @@ export default function Media() {
           <p>Pick a photo to see it bigger.</p>
         </div>
       </div>
-      <PhotoStrip className="strip-big" arrows />
+      <PhotoStrip />
     </section>
   );
 }

@@ -1,7 +1,7 @@
 // Page titles, descriptions and structured data. scripts/prerender.mjs writes
 // them into each page's HTML at build time; router.js keeps the tab title in
 // sync while browsing.
-import { FACEBOOK_URL, INSTAGRAM_URL, LINKEDIN_URL, TEAM_EMAIL } from "./data/links.js";
+import { INSTAGRAM_URL, LINKEDIN_URL, TEAM_EMAIL } from "./data/links.js";
 import { PAGES, pageHref } from "./routes.js";
 
 export const SITE = "https://biuracing.live";
@@ -80,7 +80,7 @@ const organization = {
     name: "Bar-Ilan University",
     url: "https://www.biu.ac.il/",
   },
-  sameAs: [INSTAGRAM_URL, FACEBOOK_URL, LINKEDIN_URL],
+  sameAs: [INSTAGRAM_URL, LINKEDIN_URL],
 };
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");

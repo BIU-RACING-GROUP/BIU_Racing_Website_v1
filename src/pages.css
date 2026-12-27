@@ -176,11 +176,6 @@
   border: 2px solid var(--off-white);
   text-align: center;
 }
-.p-checks b {
-  display: block;
-  font: 700 16px "Rajdhani", sans-serif;
-  color: var(--leaf);
-}
 .p-checks strong {
   font-family: "Poppins", sans-serif;
   font-size: 20px;
@@ -937,7 +932,12 @@ a[lang="he"] {
 .p-follow h2 {
   flex: 0 1 440px;
 }
-.p-follow-circle {
+.p-follow-circles {
+  display: flex;
+  flex: none;
+  gap: 24px;
+}
+.p-follow-circles a {
   width: 210px;
   height: 210px;
   flex: none;
@@ -953,14 +953,20 @@ a[lang="he"] {
   text-transform: uppercase;
   transition: transform 0.25s;
 }
-.p-follow-circle:hover {
+.p-follow-circles a[href]:hover {
   transform: scale(1.05) rotate(-4deg);
 }
-.p-follow-alt {
+.p-follow-circles a:nth-child(2) {
   background: var(--circuit-blue);
   margin-top: 60px;
 }
-.p-follow-circle svg {
+.p-follow-circles a:nth-child(3) {
+  background: var(--off-white);
+}
+.p-follow-circles a:not([href]) {
+  opacity: 0.55;
+}
+.p-follow-circles svg {
   width: 62px;
   height: 62px;
   fill: none;
@@ -1222,7 +1228,7 @@ a[lang="he"] {
     flex-basis: 100%;
     text-align: center;
   }
-  .p-follow-alt {
+  .p-follow-circles a:nth-child(2) {
     margin-top: 0;
   }
 }
@@ -1333,9 +1339,18 @@ a[lang="he"] {
   .p-follow {
     gap: 24px 16px;
   }
-  .p-follow-circle {
-    width: 150px;
-    height: 150px;
+  .p-follow-circles {
+    gap: 12px;
+  }
+  .p-follow-circles a {
+    width: 108px;
+    height: 108px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .p-follow-circles svg {
+    width: 38px;
+    height: 38px;
   }
   .p-lights {
     gap: 14px;

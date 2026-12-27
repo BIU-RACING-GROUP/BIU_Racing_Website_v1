@@ -7,7 +7,7 @@ const COPIES = [0, 1, 2]; // enough to fill very wide screens while it loops
 
 // A slow, endless strip of photo cards. Clicking one stops the strip and opens
 // the photo large; closing it lets the strip carry on.
-export default function PhotoStrip({ className = "", arrows = false }) {
+export default function PhotoStrip() {
   const trackRef = useRef(null);
   const glide = useRef({ left: 0, frame: 0 });
   const [open, setOpen] = useState(null);
@@ -69,7 +69,7 @@ export default function PhotoStrip({ className = "", arrows = false }) {
 
   return (
     <div className="strip-wrap">
-      <div className={`strip ${className}${isOpen ? " stopped" : ""}`}>
+      <div className={`strip${isOpen ? " stopped" : ""}`}>
         <div className="strip-track" ref={trackRef}>
           {COPIES.map((copy) =>
             mediaItems.map((m, i) => (
@@ -89,18 +89,17 @@ export default function PhotoStrip({ className = "", arrows = false }) {
         </div>
       </div>
 
-      {arrows &&
-        [-1, 1].map((by) => (
-          <button
-            type="button"
-            key={by}
-            className={`strip-arrow ${by < 0 ? "strip-prev" : "strip-next"}`}
-            onClick={() => slide(by)}
-            aria-label={by < 0 ? "Previous photos" : "Next photos"}
-          >
-            {by < 0 ? "←" : "→"}
-          </button>
-        ))}
+      {[-1, 1].map((by) => (
+        <button
+          type="button"
+          key={by}
+          className={`strip-arrow ${by < 0 ? "strip-prev" : "strip-next"}`}
+          onClick={() => slide(by)}
+          aria-label={by < 0 ? "Previous photos" : "Next photos"}
+        >
+          {by < 0 ? "←" : "→"}
+        </button>
+      ))}
 
       {item &&
         createPortal(

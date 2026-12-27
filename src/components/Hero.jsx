@@ -57,7 +57,7 @@ export default function Hero() {
             Meet the Team
           </a>
         </div>
-        <SocialLinks show={["linkedin", "instagram", "facebook"]} inactive={["facebook"]} className="hero-socials" />
+        <SocialLinks className="hero-socials" />
       </div>
     </section>
   );

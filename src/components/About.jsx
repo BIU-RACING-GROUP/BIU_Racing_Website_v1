@@ -112,7 +112,6 @@ export default function About() {
           </div>
           <div>
             <div className="p-checks">
-              <b>First</b>
               <strong>Technical &amp; mechanical checks</strong>
               <ul>
                 {checks.map((c) => (

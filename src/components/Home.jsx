@@ -1,11 +1,11 @@
 import Hero from "./Hero.jsx";
 import { captain, departments } from "../data/departments.jsx";
 import { JOIN_FORM_URL } from "../data/links.js";
+import { mediaItems } from "../data/media.js";
 import { useLinkedInPosts } from "../hooks/useLinkedInPosts.js";
 import { pageHref } from "../router.js";
 import Label from "./Label.jsx";
 import LinkButton from "./LinkButton.jsx";
-import PhotoStrip from "./PhotoStrip.jsx";
 import { SpinText } from "./SpinBadge.jsx";
 
 const stats = [
@@ -59,6 +59,11 @@ function Avatar({ person }) {
     </a>
   );
 }
+
+// the first one fills the biggest circle
+const collage = [6, 2, 3, 7, 4].map((n) =>
+  mediaItems.find((m) => m.src === `/assets/media-${n}.jpeg`)
+);
 
 export default function Home() {
   const posts = useLinkedInPosts().slice(0, 3);
@@ -166,7 +171,7 @@ export default function Home() {
 
       {/* ---------- MEDIA ---------- */}
       <section className="home-block home-media">
-        <div className="wrap home-media-head">
+        <div className="wrap home-split">
           <div className="home-text">
             <Label n="04">Media</Label>
             <h2>
@@ -178,17 +183,23 @@ export default function Home() {
             </p>
             <LinkButton page="media" label="See gallery" />
           </div>
-          <div className="home-sticker" aria-hidden="true">
-            <SpinText text="INSIDE THE WORKSHOP • " r={80} size={22} />
-            <span className="home-sticker-core">
-              <svg viewBox="0 0 24 24">
-                <path d="M4 8h3l2-3h6l2 3h3v11H4Z" />
-                <circle cx="12" cy="13" r="3.5" />
-              </svg>
-            </span>
-          </div>
+          <a href={pageHref("media")} className="home-collage" aria-label="Open the media gallery">
+            <div className="home-sticker" aria-hidden="true">
+              <SpinText text="INSIDE THE WORKSHOP • " r={80} size={22} />
+              <span className="home-sticker-core">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 8h3l2-3h6l2 3h3v11H4Z" />
+                  <circle cx="12" cy="13" r="3.5" />
+                </svg>
+              </span>
+            </div>
+            {collage.map((m, i) => (
+              <div className={`home-circle home-circle-${i + 1}`} key={m.src}>
+                <img src={m.src} alt={m.alt} loading="lazy" />
+              </div>
+            ))}
+          </a>
         </div>
-        <PhotoStrip />
       </section>
 
       {/* ---------- UPDATES ---------- */}
