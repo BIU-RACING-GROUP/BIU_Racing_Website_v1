@@ -46,7 +46,7 @@ export default function Hero() {
           Starting from zero. Racing for <em>everything.</em>
         </h1>
         <p className="sub">
-          60 volunteer students across five departments, designing and building
+          70 volunteer students across five departments, designing and building
           a fully electric race car from scratch - headed for FSAE Italy 2027.
         </p>
         <div className="hero-actions">

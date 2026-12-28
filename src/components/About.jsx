@@ -3,7 +3,7 @@ import Label from "./Label.jsx";
 
 const rings = [
   { n: "1st", l: "FS team at BIU" },
-  { n: "60", l: "Team members" },
+  { n: "70", l: "Team members" },
   { n: "5", l: "Departments" },
   { n: "2027", l: "Race year" },
 ];
@@ -20,12 +20,6 @@ const roadmap = [
     date: "Sep 2026",
     title: "Research in Italy",
     text: "We followed inspections and events at Formula SAE Italy.",
-    done: true,
-  },
-  {
-    date: "Oct 2026",
-    title: "Battery design",
-    text: "Battery pack configuration finalized.",
     done: true,
   },
   {

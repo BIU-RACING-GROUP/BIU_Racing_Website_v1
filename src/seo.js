@@ -11,7 +11,7 @@ export const meta = {
   home: {
     title: "BIU Racing | Bar-Ilan Formula Student Electric Team",
     description:
-      "BIU Racing is Bar-Ilan University's Formula Student team: 60 students building an electric race car from scratch for Formula SAE Italy 2027.",
+      "BIU Racing is Bar-Ilan University's Formula Student team: 70 students building an electric race car from scratch for Formula SAE Italy 2027.",
   },
   about: {
     title: "What Is Formula Student? About BIU Racing, Bar-Ilan",

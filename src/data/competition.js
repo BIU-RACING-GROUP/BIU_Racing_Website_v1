@@ -6,7 +6,7 @@ export const RULES_URL =
 export const facts = [
   { n: "Sept", l: "Every year" },
   { n: "1,000", l: "Points to win" },
-  { n: "4-6", l: "Drivers per team" },
+  { n: "3-4", l: "Drivers per team" },
   { n: "22 km", l: "Longest race" },
 ];
 

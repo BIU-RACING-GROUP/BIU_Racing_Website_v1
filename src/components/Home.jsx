@@ -10,7 +10,7 @@ import { SpinText } from "./SpinBadge.jsx";
 
 const stats = [
   { n: "1st", l: "FS team at BIU" },
-  { n: "60", l: "Students" },
+  { n: "70", l: "Students" },
   { n: "5", l: "Departments" },
   { n: "2027", l: "Race year" },
 ];
@@ -85,7 +85,7 @@ export default function Home() {
               <span className="hl">BIU-Racing?</span>
             </h2>
             <p>
-              Bar-Ilan University's founding Formula Student team: 60 students
+              Bar-Ilan University's founding Formula Student team: 70 students
               across 5 departments, building a fully electric race car from
               the ground up for FSAE Italy 2027.
             </p>
