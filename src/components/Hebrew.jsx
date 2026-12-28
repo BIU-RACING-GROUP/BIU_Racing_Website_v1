@@ -7,7 +7,7 @@ import RecruitSlides from "./RecruitSlides.jsx";
 
 const rings = [
   { n: "1", l: "נבחרת ראשונה בבר אילן" },
-  { n: "65", l: "סטודנטים" },
+  { n: "60", l: "סטודנטים" },
   { n: "5", l: "מחלקות" },
   { n: "2027", l: "שנת התחרות" },
 ];

@@ -3,7 +3,7 @@ import Label from "./Label.jsx";
 
 const rings = [
   { n: "1st", l: "FS team at BIU" },
-  { n: "65", l: "Team members" },
+  { n: "60", l: "Team members" },
   { n: "5", l: "Departments" },
   { n: "2027", l: "Race year" },
 ];
