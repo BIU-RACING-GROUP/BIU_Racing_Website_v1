@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TEAM_EMAIL } from "../data/links.js";
 import Label from "./Label.jsx";
 
@@ -8,11 +8,24 @@ export default function Contact() {
   const [reason, setReason] = useState("");
   const [email, setEmail] = useState({ value: "", ok: false });
   const [message, setMessage] = useState("");
-  const [sent, setSent] = useState(false);
+  const [mail, setMail] = useState("idle"); // idle, opening, opened or failed
 
   const steps = [reason !== "", email.ok, message.trim() !== ""];
   const done = steps.filter(Boolean).length;
   const ready = done === steps.length;
+
+  // A page can't ask whether the email app opened, but it does lose focus when
+  // that happens. If it still has focus after a few seconds, nothing opened.
+  useEffect(() => {
+    if (mail !== "opening" && mail !== "failed") return;
+    const opened = () => setMail("opened");
+    window.addEventListener("blur", opened);
+    const timer = mail === "opening" ? setTimeout(() => setMail("failed"), 3000) : 0;
+    return () => {
+      window.removeEventListener("blur", opened);
+      clearTimeout(timer);
+    };
+  }, [mail]);
 
   // The site has no server, so this opens the visitor's own email app with
   // everything filled in; they press send there.
@@ -22,8 +35,8 @@ export default function Contact() {
     const body = encodeURIComponent(`${message}
 
 Reply to: ${email.value}`);
+    setMail("opening");
     window.location.href = `mailto:${TEAM_EMAIL}?subject=${subject}&body=${body}`;
-    setSent(true);
   }
 
   return (
@@ -96,10 +109,10 @@ Reply to: ${email.value}`);
             Send message
           </button>
           <p className="p-form-note" role="status">
-            {sent && (
+            {mail === "opened" && "Opened in email"}
+            {mail === "failed" && (
               <>
-                Your email app should now be open with the message ready. Press
-                send there to finish. Nothing opened? Write to us at{" "}
+                Nothing opened? Write to us at{" "}
                 <a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a>.
               </>
             )}

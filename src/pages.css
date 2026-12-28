@@ -1246,6 +1246,18 @@ a[lang="he"] {
     width: auto;
     margin: -5px;
   }
+  /* English page, two by two: 1st, 5 / 60, 2027, with the colors on the diagonals */
+  .p-ring:not(.p-he *):nth-child(3) {
+    order: 1;
+    border-color: var(--circuit-blue);
+  }
+  .p-ring:not(.p-he *):nth-child(2) {
+    order: 2;
+  }
+  .p-ring:not(.p-he *):nth-child(4) {
+    order: 3;
+    border-color: var(--leaf);
+  }
   .p-ring b {
     font-size: 38px;
   }

@@ -1896,13 +1896,15 @@ main {
   display: block;
 }
 @media (max-width: 600px) {
-  .strip { --card-h: 250px; }
+  .strip { --card-h: 170px; }
+  .strip-track { animation-duration: 80s; } /* same pace with the smaller cards */
   .strip-card { margin-right: 14px; border-radius: 18px; }
   .strip-arrow { width: 46px; height: 46px; top: calc(50% - 23px); }
   .strip-prev { left: 12px; }
   .strip-next { right: 12px; }
 }
-@media (prefers-reduced-motion: reduce) {
+/* on phones the strip always loops, even with reduced motion on */
+@media (prefers-reduced-motion: reduce) and (min-width: 601px) {
   .strip { overflow-x: auto; }
   .strip-track { animation: none; }
 }

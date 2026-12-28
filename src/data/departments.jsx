@@ -63,7 +63,7 @@ export const departments = [
   {
     key: "product",
     dname: "Product Mgmt",
-    lead: "Product Team",
+    lead: "Ido Samoha",
     image: "/assets/ido.jpg",
     imagePosition: "bottom",
     body: "Keeps the build on schedule - tracking milestones across departments and making sure design decisions stay aligned with the competition roadmap.",
