@@ -1,3 +1,4 @@
+import { TEAM_EMAIL } from "../data/links.js";
 import SocialLinks from "./SocialLinks.jsx";
 
 export default function Footer() {
@@ -34,7 +35,7 @@ export default function Footer() {
 
           <div className="fcol">
             <h4>Contact</h4>
-            <a href="mailto:racing.biu@biu.ac.il">racing.biu@biu.ac.il</a>
+            <a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a>
             <SocialLinks className="footer-socials" />
           </div>
 
