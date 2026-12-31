@@ -397,107 +397,201 @@
   text-decoration: underline;
 }
 
-/* ---------- TEAM: clickable wheel ---------- */
-.p-team {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  grid-template-rows: auto 1fr;
-  grid-template-areas:
-    "wheel head"
-    "wheel info";
-  gap: 34px 64px;
+/* ---------- TEAM: org chart ---------- */
+.p-org {
+  --org-line: 2px solid rgba(140, 255, 71, 0.55);
+  --org-gap: 22px;
+  --org-drop: 32px;
 }
-.p-team-head {
-  grid-area: head;
-  padding-top: 20px;
+.p-org-person {
+  scroll-margin-top: 110px;
 }
-.p-wheel {
-  grid-area: wheel;
-  position: relative;
+.p-org-card {
+  display: block;
   width: 100%;
-  max-width: 620px;
-  aspect-ratio: 1;
-  align-self: center;
-}
-.p-wheel svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.p-wheel circle,
-.p-wheel line {
-  fill: none;
-  stroke: rgba(140, 255, 71, 0.4);
-  stroke-width: 0.5;
-}
-.p-wheel circle {
-  stroke-dasharray: 2 1.6;
-}
-.p-wheel line.active {
-  stroke: var(--leaf);
-  stroke-width: 1.4;
-}
-.p-wheel-person {
-  position: absolute;
-  width: 23%;
-  transform: translate(-50%, -50%);
+  padding: 0;
   background: none;
   border: none;
-  padding: 0;
-  cursor: pointer;
   color: var(--off-white);
+  font: inherit;
+  cursor: pointer;
 }
-.p-wheel-captain {
-  width: 31%;
-}
-.p-wheel-img {
+.p-org-img {
   display: block;
-  aspect-ratio: 1;
-  border-radius: 50%;
+  position: relative;
+  transition: border-color 0.25s, transform 0.25s;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 4px solid var(--circuit-blue);
+  border-radius: 14px;
+  border: 3px solid var(--circuit-blue);
   background: var(--panel-2);
-  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
 }
-.p-wheel-img img {
+.p-org-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-.p-wheel-person:hover .p-wheel-img {
-  transform: scale(1.05);
-}
-.p-wheel-person.active .p-wheel-img {
+.p-org-captain .p-org-img,
+.p-org-person.active .p-org-img {
   border-color: var(--leaf);
+}
+.p-org-person.active .p-org-img {
   box-shadow: 0 0 34px rgba(140, 255, 71, 0.5);
 }
-.p-wheel-name {
-  position: absolute;
-  left: 50%;
-  bottom: -10px;
-  transform: translateX(-50%);
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--void);
-  border: 1px solid var(--circuit-blue);
-  font: 700 13px "Rajdhani", sans-serif;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.p-wheel-person.active .p-wheel-name {
-  background: var(--leaf);
+.p-org-card:hover .p-org-img {
   border-color: var(--leaf);
+  transform: scale(1.03);
+}
+.p-org-card:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 6px;
+  border-radius: 14px;
+}
+.p-org-plus {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--leaf);
   color: var(--void);
+  font: 700 20px/28px "Poppins", sans-serif;
+  text-align: center;
 }
-.p-team-info {
-  grid-area: info;
-  min-height: 300px;
+.p-org-text {
+  display: block;
+  padding-top: 14px;
+  text-align: center;
 }
-.p-team-info > div {
-  animation: page-in 0.3s ease;
+.p-org-text b {
+  display: block;
+  font: 800 17px/1.15 "Poppins", sans-serif;
+  text-transform: uppercase;
+}
+.p-org-text span {
+  display: block;
+  margin-top: 5px;
+  font: 700 17px "Rajdhani", sans-serif;
+  color: var(--leaf);
+}
+.p-org-captain {
+  width: 210px;
+  margin: 0 auto;
+}
+.p-org-captain .p-org-text b {
+  font-size: 22px;
+}
+.p-org-popup {
+  width: min(580px, calc(100vw - 40px));
+  margin: auto;
+  border: 2px solid var(--leaf);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--off-white);
+}
+.p-org-popup::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+.p-org-popup > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  align-items: start;
+  gap: 26px;
+  padding: 26px;
+}
+.p-org-popup img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.p-org-popup h2 {
+  padding-right: 44px;
+  font-size: 24px;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.p-org-popup strong {
+  display: block;
+  margin-top: 6px;
+  font: 700 18px "Rajdhani", sans-serif;
+  color: var(--leaf);
+}
+.p-org-popup p {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #b4c5bb;
+}
+.p-org-close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+.p-org-close:hover {
+  border-color: var(--leaf);
+  color: var(--leaf);
+}
+.p-org-deps {
+  list-style: none;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--org-gap);
+  max-width: 960px;
+  margin: 20px auto 0;
+  padding-top: var(--org-drop);
+}
+.p-org-deps li {
+  position: relative;
+  padding-top: var(--org-drop);
+}
+/* the line down from the team leader */
+.p-org-deps::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--org-drop);
+  border-left: var(--org-line);
+  transform: translateX(-50%);
+}
+/* the line across, drawn in one piece per department */
+.p-org-deps li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: calc(var(--org-gap) * -1);
+  border-top: var(--org-line);
+}
+.p-org-deps li:first-child::before {
+  left: 50%;
+}
+.p-org-deps li:last-child::before {
+  right: 50%;
+}
+/* the line down to each department */
+.p-org-deps li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--org-drop);
+  border-left: var(--org-line);
+  transform: translateX(-50%);
 }
 .p-team-icon {
   width: 72px;
@@ -512,23 +606,6 @@
 .p-team-icon svg.icon {
   width: 36px;
   height: 36px;
-}
-.p-team-info h3 {
-  font-size: 32px;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-.p-team-info strong {
-  display: block;
-  margin-top: 6px;
-  font: 700 19px "Rajdhani", sans-serif;
-  color: var(--leaf);
-}
-.p-team-info p {
-  margin-top: 16px;
-  font-size: 17px;
-  line-height: 1.65;
-  color: #b4c5bb;
 }
 .p-join {
   display: flex;
@@ -1153,16 +1230,55 @@ a[lang="he"] {
     margin: 0 auto;
     order: 1;
   }
-  .p-team {
+  /* no room for five in a row: one line down the side, a branch to each */
+  .p-org-deps {
+    --org-gap: 24px;
     grid-template-columns: 1fr;
-    grid-template-rows: none;
-    grid-template-areas: "head" "wheel" "info";
+    max-width: 380px;
+    margin: 28px auto 0;
+    padding: 0 0 0 34px;
   }
-  .p-wheel {
-    margin: 0 auto;
+  .p-org-deps::before {
+    display: none;
   }
-  .p-team-info {
-    min-height: 0;
+  .p-org-deps li {
+    padding-top: 0;
+  }
+  .p-org-deps li::before,
+  .p-org-deps li:first-child::before,
+  .p-org-deps li:last-child::before {
+    top: 0;
+    bottom: calc(var(--org-gap) * -1);
+    left: -34px;
+    right: auto;
+    border-top: none;
+    border-left: var(--org-line);
+  }
+  .p-org-deps li:first-child::before {
+    top: -28px;
+  }
+  .p-org-deps li:last-child::before {
+    bottom: auto;
+    height: 60px;
+  }
+  .p-org-deps li::after {
+    top: 58px;
+    left: -34px;
+    width: 34px;
+    height: 0;
+    border-left: none;
+    border-top: var(--org-line);
+    transform: none;
+  }
+  .p-org-deps .p-org-card {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    align-items: center;
+    gap: 20px;
+  }
+  .p-org-deps .p-org-text {
+    padding-top: 0;
+    text-align: left;
   }
   .p-podium {
     grid-template-columns: 1fr;
@@ -1321,16 +1437,20 @@ a[lang="he"] {
   .p-venn .p-venn-mid span {
     font-size: 12px;
   }
-  .p-wheel-person {
-    width: 25%;
+  .p-org-popup > div {
+    grid-template-columns: 105px 1fr;
+    gap: 16px;
+    padding: 18px;
   }
-  .p-wheel-captain {
-    width: 32%;
+  .p-org-popup h2 {
+    font-size: 18px;
   }
-  .p-wheel-name {
-    font-size: 10.5px;
-    padding: 3px 7px;
-    letter-spacing: 0;
+  .p-org-popup p {
+    font-size: 15px;
+  }
+  .p-org-close {
+    top: 14px;
+    right: 14px;
   }
   .p-join {
     flex-direction: column;
@@ -1380,11 +1500,6 @@ a[lang="he"] {
     width: 104px;
     height: 104px;
     font-size: 15px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .p-team-info > div {
-    animation: none;
   }
 }
 /* keep the heading clear of the fixed header when linked to directly */

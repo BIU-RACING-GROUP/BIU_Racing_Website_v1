@@ -5,18 +5,6 @@ export const captain = {
   image: "/assets/shahar.jpg",
   imagePosition: "bottom",
   body: "Sets the direction for the whole team - coordinating across all five departments, owning the competition timeline, and making sure every group is building toward the same car.",
-  icon: (props) => (
-    <svg
-      className="icon"
-      style={{ stroke: "var(--off-white)" }}
-      viewBox="0 0 24 24"
-      {...props}
-    >
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="2.4" />
-      <path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21" />
-    </svg>
-  ),
 };
 
 export const departments = [
@@ -81,7 +69,7 @@ export const departments = [
     image: "/assets/tair2.jpeg",
     imagePosition: "30% 55%",
     imageScale: 1.65,
-    body: "Runs the business side of the team - partnerships, sponsorships, budgeting and logistics - so the technical departments can focus on building.",
+    body: "Runs the business side of the team - partnerships, sponsorships, budgeting, marketing, human resources and logistics - so the technical departments can focus on building.",
     icon: (props) => (
       <svg className="icon" viewBox="0 0 24 24" {...props}>
         <path d="M9 11l2 2 4-4" />

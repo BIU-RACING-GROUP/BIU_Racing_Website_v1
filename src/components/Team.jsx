@@ -1,52 +1,84 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { captain, departments } from "../data/departments.jsx";
 import { JOIN_FORM_URL } from "../data/links.js";
 import Label from "./Label.jsx";
 import LinkButton from "./LinkButton.jsx";
 import RecruitSlides from "./RecruitSlides.jsx";
 
-const RADIUS = 38; // distance of the department circles from the centre, in %
-
-function spot(i) {
-  const angle = ((-90 + i * (360 / departments.length)) * Math.PI) / 180;
-  return { x: 50 + RADIUS * Math.cos(angle), y: 50 + RADIUS * Math.sin(angle) };
-}
-
-function WheelPerson({ person, active, onSelect, className = "", style }) {
+// A card with the photo and role; pressing it opens a pop-up with the description.
+function Person({ person, active, className = "" }) {
+  const role = person.dname || person.title;
+  const popup = useRef(null);
+  const close = () => popup.current.close();
   return (
-    <button
-      type="button"
-      className={`p-wheel-person ${className}${active ? " active" : ""}`}
-      style={style}
-      aria-pressed={active}
-      onClick={() => onSelect(person)}
+    <article
+      id={person.key}
+      className={`p-org-person ${className}${active ? " active" : ""}`}
     >
-      <span className="p-wheel-img">
-        <img
-          src={person.image}
-          alt=""
-          style={{ objectPosition: person.imagePosition || "center" }}
-        />
-      </span>
-      <span className="p-wheel-name">{person.dname || person.title}</span>
-    </button>
+      <button
+        type="button"
+        className="p-org-card"
+        aria-haspopup="dialog"
+        onClick={() => popup.current.showModal()}
+      >
+        <span className="p-org-img">
+          <img
+            src={person.image}
+            alt=""
+            style={{ objectPosition: person.imagePosition || "center" }}
+          />
+          <span className="p-org-plus" aria-hidden="true">
+            +
+          </span>
+        </span>
+        <span className="p-org-text">
+          <b>{role}</b>
+          <span>{person.lead}</span>
+        </span>
+      </button>
+      <dialog
+        ref={popup}
+        className="p-org-popup"
+        aria-labelledby={`${person.key}-title`}
+        onClick={(e) => e.target === e.currentTarget && close()}
+      >
+        <div>
+          <button
+            type="button"
+            className="p-org-close"
+            aria-label="Close"
+            onClick={close}
+          >
+            ✕
+          </button>
+          <img
+            src={person.image}
+            alt=""
+            style={{ objectPosition: person.imagePosition || "center" }}
+          />
+          <div>
+            <h2 id={`${person.key}-title`}>{role}</h2>
+            <strong>{person.lead}</strong>
+            <p>{person.body}</p>
+          </div>
+        </div>
+      </dialog>
+    </article>
   );
 }
 
 export default function Team() {
-  const [active, setActive] = useState(captain);
+  const [active, setActive] = useState("");
 
-  // "/team/#business" opens with that circle already selected. Done after the
+  // "/team/#business" opens with that person highlighted. Done after the
   // first render so it matches the prerendered HTML.
   useEffect(() => {
-    function selectFromHash() {
-      const key = window.location.hash.slice(1);
-      const person = [captain, ...departments].find((p) => p.key === key);
-      if (person) setActive(person);
+    function readHash() {
+      setActive(window.location.hash.slice(1));
     }
-    selectFromHash();
-    window.addEventListener("popstate", selectFromHash);
-    return () => window.removeEventListener("popstate", selectFromHash);
+    readHash();
+    window.addEventListener("popstate", readHash);
+    return () => window.removeEventListener("popstate", readHash);
   }, []);
 
   const [slidesOpen, setSlidesOpen] = useState(false);
@@ -55,59 +87,27 @@ export default function Team() {
   return (
     <>
       <section className="home-block p-first tint-navy">
-        <div className="wrap p-team">
-          <div className="p-team-head">
+        <div className="wrap">
+          <div className="home-center-head">
             <Label n="02">The team</Label>
             <h1 className="p-title">
               Meet <span className="hl">the team.</span>
             </h1>
           </div>
 
-          <div className="p-wheel">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <circle cx="50" cy="50" r={RADIUS} />
-              {departments.map((d, i) => {
-                const { x, y } = spot(i);
-                return (
-                  <line
-                    key={d.key}
-                    x1="50"
-                    y1="50"
-                    x2={x}
-                    y2={y}
-                    className={d.key === active.key ? "active" : undefined}
-                  />
-                );
-              })}
-            </svg>
-            <WheelPerson
+          <div className="p-org">
+            <Person
               person={captain}
-              active={active.key === captain.key}
-              onSelect={setActive}
-              className="p-wheel-captain"
-              style={{ left: "50%", top: "50%" }}
+              active={active === captain.key}
+              className="p-org-captain"
             />
-            {departments.map((d, i) => {
-              const { x, y } = spot(i);
-              return (
-                <WheelPerson
-                  key={d.key}
-                  person={d}
-                  active={active.key === d.key}
-                  onSelect={setActive}
-                  style={{ left: `${x}%`, top: `${y}%` }}
-                />
-              );
-            })}
-          </div>
-
-          <div className="p-team-info" aria-live="polite">
-            <div key={active.key}>
-              <div className="p-team-icon">{active.icon()}</div>
-              <h3>{active.title || active.dname}</h3>
-              <strong>{active.lead}</strong>
-              <p>{active.body}</p>
-            </div>
+            <ul className="p-org-deps">
+              {departments.map((d) => (
+                <li key={d.key}>
+                  <Person person={d} active={active === d.key} />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
